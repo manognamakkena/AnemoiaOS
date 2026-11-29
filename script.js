@@ -198,7 +198,8 @@ renderGallery();
 
 //camera app logic
 var video = document.getElementById('video');
-var camera = document.getElementById('camera')
+var camera = document.getElementById('camera');
+var count = 1;
 if (video) {
     if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
         navigator.mediaDevices.getUserMedia({ video: true }).then(function (stream) {
@@ -233,10 +234,15 @@ function capturePhoto() {
         }
 
         galleryData.camera.push({
-            name: `photo.png`,
+            name: `img.png`,
             src: dataUrl
         });
+
+        if (currentFolder === 'camera') {
+            renderGallery();
+        }
     }
+    count++;
 }
 
 const shutter = document.getElementById('shutter');
