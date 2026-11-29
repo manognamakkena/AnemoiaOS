@@ -2,10 +2,12 @@ dragElement(document.getElementById("sets"));
 dragElement(document.getElementById("map"));
 dragElement(document.getElementById("notes"));
 dragElement(document.getElementById("gallery"));
+dragElement(document.getElementById("camera"));
 
 closeWindow(document.getElementById("map"));
 closeWindow(document.getElementById("notes"));
 closeWindow(document.getElementById("gallery"));
+closeWindow(document.getElementById("camera"));
 
 //func to close windows
 function closeWindow(element) {
@@ -98,6 +100,7 @@ links.forEach((link) => {
 
 //func for rendering gallery
 const galleryData = {
+    camera: [],
     nj: [
         { name: "p1", src: "assets/nj/nj1.jpg" },
         { name: "p2", src: "assets/nj/nj2.jpg" },
@@ -192,3 +195,52 @@ function openImagePreview(file) {
 }
 
 renderGallery();
+
+//camera app logic
+var video = document.getElementById('video');
+var camera = document.getElementById('camera')
+if (video) {
+    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        navigator.mediaDevices.getUserMedia({ video: true }).then(function (stream) {
+            video.srcObject = stream;
+            video.play()
+        })
+    }
+
+    video.style.transform = 'scaleX(-1)';
+}
+
+function capturePhoto() {
+    const width = video.videoWidth || 640;
+    const height = video.videoHeight || 480;
+
+    const snapshotCanvas = document.createElement('canvas');
+    snapshotCanvas.width = width;
+    snapshotCanvas.height = height;
+
+    const snapContext = snapshotCanvas.getContext('2d');
+    if (!snapContext) return;
+
+    snapContext.translate(snapshotCanvas.width, 0);
+    snapContext.scale(-1, 1);
+    snapContext.drawImage(video, 0, 0, width, height);
+
+    const dataUrl = snapshotCanvas.toDataURL('image/png');
+
+    if (typeof galleryData === 'object' && galleryData !== null) {
+        if (!Array.isArray(galleryData.camera)) {
+            galleryData.camera = [];
+        }
+
+        galleryData.camera.push({
+            name: `photo.png`,
+            src: dataUrl
+        });
+    }
+}
+
+const shutter = document.getElementById('shutter');
+if (shutter) {
+    shutter.addEventListener('click', capturePhoto);
+    renderGallery();
+}

@@ -23,6 +23,10 @@
                 <button class="appButton" id="notesOpen" data-target="notes"><img
                         src="assets/icons/notepad.png"></button>
             </div>
+            <div class="cameraButton">
+                <button class="appButton" id="cameraOpen" data-target="camera"> <img src="assets/icons/camera.png">
+                </button>
+            </div>
         </div>
     </div>
 
@@ -83,6 +87,19 @@
             <div class="pathBar" id="galleryPath"> </div>
         </div>
         <div class="galleryContent" id="galleryContent"> </div>
+    </div>
+
+    <div class="camera appWindow" id="camera">
+        <div class="header" id="header">
+            <button class="closeButton" id="close">x</button>
+        </div>
+        <div class="flex flex-row">
+            <div class="flex flex-column">
+                <video id="video" width="inherit" height="inherit" autoplay playsinline></video>
+                <button class="shutter" id="shutter"></button>
+            </div>
+        </div>
+
     </div>
 
     <script src="script.js" defer></script>
