@@ -200,6 +200,10 @@ body {
     width: 9vh;
 }
 
+.galleryContent::-webkit-scrollbar {
+    display: none;
+}
+
 .folderLabled {
     display: flex;
     flex-direction: column;
@@ -285,7 +289,6 @@ button {
     width: 3vh;
     height: 3vh;
     border-radius: 2px;
-    background-color: #000000;
     margin-top: 30vh;
     margin-left: 1.5vw;
 }

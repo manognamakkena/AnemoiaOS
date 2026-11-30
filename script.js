@@ -14,6 +14,7 @@ function closeWindow(element) {
     const close = element.querySelector(".closeButton");
     close.addEventListener("click", function () {
         element.style.display = "none";
+        syncCamState();
     })
 }
 
@@ -31,6 +32,7 @@ function openWindow() {
                 targetWindow.style.display = "flex";
                 biggestIndex += 10;
                 targetWindow.style.zIndex = biggestIndex;
+                syncCamState();
             }
         });
     });
@@ -199,19 +201,83 @@ renderGallery();
 //camera app logic
 var video = document.getElementById('video');
 var camera = document.getElementById('camera');
-var count = 1;
-if (video) {
-    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-        navigator.mediaDevices.getUserMedia({ video: true }).then(function (stream) {
-            video.srcObject = stream;
-            video.play()
-        })
-    }
+var shutter = document.getElementById('shutter');
+
+let activeStream = null;
+let isShutterBound = false;
+let cameraRequest = null;
+
+function isCamOpen() {
+    if (!camera) return false;
+    return window.getComputedStyle(camera).display !== 'none';
+}
+
+function bindShutterOnce() {
+    if (!shutter || isShutterBound) return;
+    shutter.addEventListener('click', capturePhoto);
+    isShutterBound = true;
+}
+
+function startCam() {
+    if (!video) return
 
     video.style.transform = 'scaleX(-1)';
+    bindShutterOnce();
+
+    if (activeStream) {
+        video.srcObject = activeStream;
+        video.play().catch(() => { });
+        return;
+    }
+
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        console.error('Camera unavailable. Use localhost or HTTPS and allow camera access.');
+        video.setAttribute('title', 'Camera unavailable. Use localhost or HTTPS and allow camera access.');
+        return;
+    }
+
+    if (cameraRequest) return;
+
+    cameraRequest = navigator.mediaDevices.getUserMedia({ video: true })
+        .then(function (stream) {
+            if (!isCamOpen()) {
+                stream.getTracks().forEach(function (track) {
+                    track.stop();
+                });
+                return;
+            }
+
+            activeStream = stream;
+            video.srcObject = stream;
+            return video.play();
+        })
+        .catch(function (err) {
+            console.error('Camera error:', err);
+            video.setAttribute('title', err.name === 'NotAllowedError'
+                ? 'Camera permission was denied.'
+                : 'Could not start the camera.');
+        })
+        .finally(function () {
+            cameraRequest = null;
+        });
+}
+
+function stopCam() {
+    if (activeStream) {
+        activeStream.getTracks().forEach(function (track) {
+            track.stop();
+        });
+        activeStream = null;
+    }
+
+    if (video) {
+        video.srcObject = null;
+    }
 }
 
 function capturePhoto() {
+    if (!video) return;
+
     const width = video.videoWidth || 640;
     const height = video.videoHeight || 480;
 
@@ -242,11 +308,16 @@ function capturePhoto() {
             renderGallery();
         }
     }
-    count++;
 }
 
-const shutter = document.getElementById('shutter');
-if (shutter) {
-    shutter.addEventListener('click', capturePhoto);
-    renderGallery();
+function syncCamState() {
+    if (isCamOpen()) {
+        startCam();
+    }
+    else {
+        stopCam();
+    }
 }
+
+renderGallery();
+syncCamState();
