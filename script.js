@@ -330,15 +330,29 @@ const albums = [
     {
         title: "hyyh1",
         tracks: [
-            { title: "intro", src: "assets/music/hyyh_1/intro_1.mp3" },
-            { title: "assets/music/hyyh_1/ineedu_2.mp3" }
+            { title: "intro", src: "assets/music/hyyh_1/1_intro.mp3" },
+            { title: "i need u", src: "assets/music/hyyh_1/2_ineedu.mp3" },
+            { title: "hold me tight", src: "assets/music/hyyh_1/3_holdmetight.mp3" },
+            { title: "expectation", src: "assets/music/hyyh_1/4_expectation.mp3" },
+            { title: "dope", src: "assets/music/hyyh_1/5_dope.mp3" },
+            { title: "boyz with fun", src: "assets/music/hyyh_1/6_boyzwithfun.mp3" },
+            { title: "converse high", src: "assets/music/hyyh_1/7_conversehigh.mp3" },
+            { title: "moving on", src: "assets/music/hyyh_1/8_movingon.mp3" },
+            { title: "outro", src: "assets/music/hyyh_1/9_outro.mp3" }
         ]
     },
     {
         title: "hyyh2",
         tracks: [
-            { title: "assets/music/hyyh_2/1_intro.mp3" },
-            { title: "assets/music/hyyh_2/2_run.mp3" }
+            { title: "intro", src: "assets/music/hyyh_2/1_intro.mp3" },
+            { title: "run", src: "assets/music/hyyh_2/2_run.mp3" },
+            { title: "butterfly", src: "assets/music/hyyh_2/3_butterfly.mp3" },
+            { title: "whalien 52", src: "assets/music/hyyh_2/4_whalien52.mp3" },
+            { title: "ma city", src: "assets/music/hyyh_2/5_macity.mp3" },
+            { title: "baepsae", src: "assets/music/hyyh_2/6_baepsae.mp3" },
+            { title: "skit", src: "assets/music/hyyh_2/7_skit.mp3" },
+            { title: "autumn leaves", src: "assets/music/hyyh_2/8_autumnleaves.mp3" },
+            { title: "outro", src: "assets/music/hyyh_2/9_outro.mp3" }
         ]
     }
 ];

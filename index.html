@@ -108,20 +108,20 @@
         <div class="header" id="header">
             <button class="closeButton" id="close">x</button>
         </div>
-        <div class="w-full max-w-[380px] p-6 rounded-xl bg-[#1e1e1e] grid gap-4">
-            <label for="albumSelect">Album</label>
+        <div class="w-full max-w-[380px] p-6 rounded-xl grid gap-4">
+            <label for="albumSelect"></label>
             <select id="albumSelect"></select>
+
+            <img class="cd" src="assets\music\cd1.png">
 
             <div class="now-playing">
                 <p id="trackTitle" class="tract-title">track</p>
             </div>
             <div class="controls">
-                <button id="prev" class="controlButton" type="button">Previous</button>
-                <button id="playPause" class="controlButton" type="button">Play</button>
-                <button id="next" class="controlButton" type="button">Next</button>
+                <button id="prev" class="controlButton" type="button">◀</button>
+                <button id="playPause" class="controlButton playButton" type="button">| |</button>
+                <button id="next" class="controlButton" type="button">▶</button>
             </div>
-            <h2>tracks</h2>
-            <ol id="tracklist" class="track-list"></ol>
             <audio id="audioPlayer"></audio>
         </div>
 
