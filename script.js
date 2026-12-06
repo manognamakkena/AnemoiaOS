@@ -330,15 +330,15 @@ const albums = [
     {
         title: "hyyh1",
         tracks: [
-            { title: "intro", src: "assets\music\hyyh_1\intro_1.mp3" },
-            { title: "assets\music\hyyh_1\ineedu_2.mp3" }
+            { title: "intro", src: "assets/music/hyyh_1/intro_1.mp3" },
+            { title: "assets/music/hyyh_1/ineedu_2.mp3" }
         ]
     },
     {
         title: "hyyh2",
         tracks: [
-            { title: "assets\music\hyyh_2\x01_intro.mp3" },
-            { title: "assets\music\hyyh_2\x02_run.mp3" }
+            { title: "assets/music/hyyh_2/1_intro.mp3" },
+            { title: "assets/music/hyyh_2/2_run.mp3" }
         ]
     }
 ];
@@ -348,10 +348,10 @@ let trackIndex = 0;
 
 const albumSelect = document.getElementById("albumSelect");
 const trackTitle = document.getElementById("trackTitle");
-const trackList = document.getElementById("trackArtist");
+const trackList = document.getElementById("tracklist");
 const playPause = document.getElementById("playPause");
 const prev = document.getElementById("prev");
-const next = document.getElementById("nxt");
+const next = document.getElementById("next");
 const audioPlayer = document.getElementById("audioPlayer");
 
 function populateAlbums() {
@@ -367,7 +367,7 @@ function renderTrackList(tracks) {
     trackList.innerHTML = "";
     tracks.forEach((track, idx) => {
         const li = document.createElement("li");
-        li.textContent = `{idx + 1}. ${track.title}`;
+        li.textContent = `${idx + 1}. ${track.title}`;
         if (idx === trackIndex) {
             li.classList.add("active");
         }
@@ -397,3 +397,35 @@ function togglePlayPause() {
         audioPlayer.pause();
     }
 }
+
+function updatePlayButton() {
+    playPause.textContent = audioPlayer.paused ? "Play" : "Pause";
+}
+
+function nextTrack() {
+    const tracks = albums[albumIndex].tracks;
+    trackIndex = (trackIndex + 1) % tracks.length;
+    loadTrack(!audioPlayer.paused);
+}
+
+function prevTrack() {
+    const tracks = albums[albumIndex].tracks;
+    trackIndex = (trackIndex - 1 + tracks.length) % tracks.length;
+    loadTrack(!audioPlayer.paused);
+}
+
+albumSelect.addEventListener("change", (e) => {
+    albumIndex = Number(e.target.value);
+    trackIndex = 0;
+    loadTrack(!audioPlayer.paused);
+});
+
+playPause.addEventListener("click", togglePlayPause);
+next.addEventListener("click", nextTrack);
+prev.addEventListener("click", prevTrack);
+audioPlayer.addEventListener("play", updatePlayButton);
+audioPlayer.addEventListener("pause", updatePlayButton);
+audioPlayer.addEventListener("ended", nextTrack);
+
+populateAlbums();
+loadTrack(false);
