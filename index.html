@@ -27,6 +27,9 @@
                 <button class="appButton" id="cameraOpen" data-target="camera"> <img src="assets/icons/camera.png">
                 </button>
             </div>
+            <div class="musicButton">
+                <button class="appButton" id="musicOpen" data-target="music"><img src="assets/icons/music.png"></button>
+            </div>
         </div>
     </div>
 
@@ -99,10 +102,30 @@
                 <button class="shutter" id="shutter"></button>
             </div>
         </div>
-
     </div>
 
-    <script src="script.js" defer></script>
+    <div class="music appWindow" id="music">
+        <div class="header" id="header">
+            <button class="closeButton" id="close">x</button>
+        </div>
+        <div class="w-full max-w-[380px] p-6 rounded-xl bg-[#1e1e1e] grid gap-4">
+            <label for="albumSelect">Album</label>
+            <select id="albumSelect"></select>
+
+            <div class="now-playing">
+                <p id="tractTitle" class="tract-title">track</p>
+            </div>
+            <div class="controls">
+                <button id="prev" class="controlButton" button">Previous</button>
+                <button id="playPause" class="controlButton" type="button">Play</button>
+                <button id="next" class="controlButton" type="button">Next</button>
+            </div>
+            <h2>tracks</h2>
+            <ol id="tracklist" class="track-list"></ol>
+            <audio id="audioPlayer"></audio>
+        </div>
+
+        <script src="script.js" defer></script>
 </body>
 
 </html>

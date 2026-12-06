@@ -3,11 +3,13 @@ dragElement(document.getElementById("map"));
 dragElement(document.getElementById("notes"));
 dragElement(document.getElementById("gallery"));
 dragElement(document.getElementById("camera"));
+dragElement(document.getElementById("music"));
 
 closeWindow(document.getElementById("map"));
 closeWindow(document.getElementById("notes"));
 closeWindow(document.getElementById("gallery"));
 closeWindow(document.getElementById("camera"));
+closeWindow(document.getElementById("music"));
 
 //func to close windows
 function closeWindow(element) {
@@ -321,3 +323,77 @@ function syncCamState() {
 
 renderGallery();
 syncCamState();
+
+//music app
+
+const albums = [
+    {
+        title: "hyyh1",
+        tracks: [
+            { title: "intro", src: "assets\music\hyyh_1\intro_1.mp3" },
+            { title: "assets\music\hyyh_1\ineedu_2.mp3" }
+        ]
+    },
+    {
+        title: "hyyh2",
+        tracks: [
+            { title: "assets\music\hyyh_2\x01_intro.mp3" },
+            { title: "assets\music\hyyh_2\x02_run.mp3" }
+        ]
+    }
+];
+
+let albumIndex = 0;
+let trackIndex = 0;
+
+const albumSelect = document.getElementById("albumSelect");
+const trackTitle = document.getElementById("trackTitle");
+const trackList = document.getElementById("trackArtist");
+const playPause = document.getElementById("playPause");
+const prev = document.getElementById("prev");
+const next = document.getElementById("nxt");
+const audioPlayer = document.getElementById("audioPlayer");
+
+function populateAlbums() {
+    albums.forEach((album, idx) => {
+        const option = document.createElement("option");
+        option.value = idx;
+        option.textContent = album.title;
+        albumSelect.appendChild(option);
+    });
+}
+
+function renderTrackList(tracks) {
+    trackList.innerHTML = "";
+    tracks.forEach((track, idx) => {
+        const li = document.createElement("li");
+        li.textContent = `{idx + 1}. ${track.title}`;
+        if (idx === trackIndex) {
+            li.classList.add("active");
+        }
+        trackList.appendChild(li);
+    });
+}
+
+function loadTrack(autoPlay = false) {
+    const currentAlbum = albums[albumIndex];
+    const currentTrack = currentAlbum.tracks[trackIndex];
+
+    audioPlayer.src = currentTrack.src;
+    trackTitle.textContent = currentTrack.title;
+    renderTrackList(currentAlbum.tracks);
+
+    if (autoPlay) {
+        audioPlayer.play().catch(() => { });
+    }
+    updatePlayButton();
+}
+
+function togglePlayPause() {
+    if (audioPlayer.paused) {
+        audioPlayer.play().catch(() => { });
+    }
+    else {
+        audioPlayer.pause();
+    }
+}

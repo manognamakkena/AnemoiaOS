@@ -3,6 +3,7 @@ body {
     overflow: hidden;
 }
 
+/*default*/
 .bg {
     background-image: url("./assets/bg.jpg");
     background-size: cover;
@@ -16,8 +17,8 @@ body {
 
 .taskbar {
     display: flex;
-    margin-top: 85vh;
-    width: 90vw;
+    margin-top: 90vh;
+    width: 100vw;
     height: 10vh;
     justify-self: center;
     background-color: #ffffff5b;
@@ -27,6 +28,7 @@ body {
     gap: 5vh;
 }
 
+/*common header*/
 .header {
     width: inherit;
     height: 4.5vh;
@@ -55,6 +57,7 @@ body {
     user-select: none;
 }
 
+/*common close button*/
 .closeButton {
     height: 4.5vh;
     width: 8vh;
@@ -67,12 +70,9 @@ body {
     filter: invert(0.3);
 }
 
-.appButton {
-    cursor: pointer;
-}
-
+/*common app buttons*/
 .appButton img {
-    width: 8vh;
+    width: 10vh;
 }
 
 .appWindow {
@@ -80,6 +80,7 @@ body {
     backdrop-filter: blur(2px);
 }
 
+/*sets window*/
 .sets {
     position: absolute;
     display: flex;
@@ -92,6 +93,7 @@ body {
     box-shadow: 3px 4px 10px 0px #00000088;
 }
 
+/*map window*/
 .map {
     position: absolute;
     display: none;
@@ -104,6 +106,7 @@ body {
     flex-direction: column;
 }
 
+/*notes window*/
 .notes {
     position: absolute;
     display: none;
@@ -155,6 +158,7 @@ body {
     flex-direction: row;
 }
 
+/*gallery window*/
 .galleryNav {
     display: flex;
     flex-direction: row;
@@ -273,6 +277,7 @@ button {
     transform: scale(0.95);
 }
 
+/*camera window*/
 .camera {
     position: absolute;
     display: none;
@@ -291,8 +296,85 @@ button {
     border-radius: 2px;
     margin-top: 30vh;
     margin-left: 1.5vw;
+    background-color: #000000;
 }
 
 .shutter:active {
     background-color: #ffffff;
+}
+
+/*music window*/
+.music {
+    position: absolute;
+    display: none;
+    width: 50vw;
+    height: 55vh;
+    top: 20vh;
+    left: 75vh;
+    z-index: 2;
+    box-shadow: 3px 4px 10px 0px #00000088;
+    flex-direction: column;
+}
+
+select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #333;
+    background: #2a2a2a;
+    color: #fff;
+}
+
+.track-title {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.controls {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.controlButton {
+    padding: 10px 12px;
+    border: none;
+    border-radius: 8px;
+    background: #2eb872;
+    color: #111;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.controlButton:hover {
+    opacity: 0.9;
+}
+
+h2 {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #b3b3b3;
+}
+
+.track-list {
+    list-style: none;
+    margin: none;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+}
+
+.track-list li {
+    padding: 8px 10px;
+    border-radius: 6px;
+    background: #262626;
+    color: #ccc;
+    user-select: none;
+}
+
+.track-list li.active {
+    background: #2eb872;
+    color: #111;
+    font-weight: 600;
 }
