@@ -34,6 +34,10 @@ function openWindow() {
                 targetWindow.style.display = "flex";
                 biggestIndex += 10;
                 targetWindow.style.zIndex = biggestIndex;
+                if (targetId === "music") {
+                    restartMarquee(albumLabelText);
+                    restartMarquee(trackTitleText);
+                }
                 syncCamState();
             }
         });
@@ -370,9 +374,21 @@ const audioPlayer = document.getElementById("audioPlayer");
 
 function restartMarquee(el) {
     if (!el) return;
+
+    const container = el.parentElement;
+
+    el.classList.remove("is-overflowing");
     el.style.animation = "none";
-    el.offsetHeight;
+    void el.offsetHeight;
+
+    const isOverflowing = el.scrollWidth > container.clientWidth;
+
     el.style.animation = "";
+
+    if (isOverflowing) {
+        void el.offsetHeight;
+        el.classList.add("is-overflowing");
+    }
 }
 
 function updateAlbumLabel() {
@@ -380,6 +396,7 @@ function updateAlbumLabel() {
     albumLabelText.textContent = albums[albumIndex].title;
     restartMarquee(albumLabelText);
 }
+
 function populateAlbums() {
     albumSelect.innerHTML = "";
     albums.forEach((album, idx) => {
