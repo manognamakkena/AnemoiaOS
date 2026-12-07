@@ -108,14 +108,20 @@
         <div class="header" id="header">
             <button class="closeButton" id="close">x</button>
         </div>
-        <div class="w-full max-w-[380px] p-6 rounded-xl grid gap-4">
-            <label for="albumSelect"></label>
-            <select id="albumSelect"></select>
+        <div class="w-inherit p-0 rounded-xl grid gap-4 flex flex-row">
+            <div class="album-select-wrap">
+                <label for="albumSelect" class="marquee">
+                    <span id="albumLabelText" class="marquee__inner"></span>
+                </label>
+                <select id="albumSelect"></select>
+            </div>
 
             <img class="cd" src="assets\music\cd1.png">
 
             <div class="now-playing">
-                <p id="trackTitle" class="tract-title">track</p>
+                <p id="trackTitle" class="track-title marquee">
+                    <span class="marquee__inner"></span>
+                </p>
             </div>
             <div class="controls">
                 <button id="prev" class="controlButton" type="button">◀</button>

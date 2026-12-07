@@ -328,31 +328,31 @@ syncCamState();
 
 const albums = [
     {
-        title: "hyyh1",
+        title: "The Most Beautiful Moment in Life Pt.1",
         tracks: [
-            { title: "intro", src: "assets/music/hyyh_1/1_intro.mp3" },
-            { title: "i need u", src: "assets/music/hyyh_1/2_ineedu.mp3" },
-            { title: "hold me tight", src: "assets/music/hyyh_1/3_holdmetight.mp3" },
-            { title: "expectation", src: "assets/music/hyyh_1/4_expectation.mp3" },
-            { title: "dope", src: "assets/music/hyyh_1/5_dope.mp3" },
-            { title: "boyz with fun", src: "assets/music/hyyh_1/6_boyzwithfun.mp3" },
-            { title: "converse high", src: "assets/music/hyyh_1/7_conversehigh.mp3" },
-            { title: "moving on", src: "assets/music/hyyh_1/8_movingon.mp3" },
-            { title: "outro", src: "assets/music/hyyh_1/9_outro.mp3" }
+            { title: "Intro: The Most Beautiful Moment in Life", src: "assets/music/hyyh_1/1_intro.mp3" },
+            { title: "I Need U", src: "assets/music/hyyh_1/2_ineedu.mp3" },
+            { title: "Hold Me Tight", src: "assets/music/hyyh_1/3_holdmetight.mp3" },
+            { title: "Skit: Expectation!", src: "assets/music/hyyh_1/4_expectation.mp3" },
+            { title: "Dope", src: "assets/music/hyyh_1/5_dope.mp3" },
+            { title: "Boyz with Fun", src: "assets/music/hyyh_1/6_boyzwithfun.mp3" },
+            { title: "Converse High", src: "assets/music/hyyh_1/7_conversehigh.mp3" },
+            { title: "Moving On", src: "assets/music/hyyh_1/8_movingon.mp3" },
+            { title: "Outro: Love Is Not Over", src: "assets/music/hyyh_1/9_outro.mp3" }
         ]
     },
     {
-        title: "hyyh2",
+        title: "The Most Beautiful Moment in Life Pt.2",
         tracks: [
-            { title: "intro", src: "assets/music/hyyh_2/1_intro.mp3" },
-            { title: "run", src: "assets/music/hyyh_2/2_run.mp3" },
-            { title: "butterfly", src: "assets/music/hyyh_2/3_butterfly.mp3" },
-            { title: "whalien 52", src: "assets/music/hyyh_2/4_whalien52.mp3" },
-            { title: "ma city", src: "assets/music/hyyh_2/5_macity.mp3" },
-            { title: "baepsae", src: "assets/music/hyyh_2/6_baepsae.mp3" },
-            { title: "skit", src: "assets/music/hyyh_2/7_skit.mp3" },
-            { title: "autumn leaves", src: "assets/music/hyyh_2/8_autumnleaves.mp3" },
-            { title: "outro", src: "assets/music/hyyh_2/9_outro.mp3" }
+            { title: "Intro: Never Mind", src: "assets/music/hyyh_2/1_intro.mp3" },
+            { title: "Run", src: "assets/music/hyyh_2/2_run.mp3" },
+            { title: "Butterfly", src: "assets/music/hyyh_2/3_butterfly.mp3" },
+            { title: "Whalien 52", src: "assets/music/hyyh_2/4_whalien52.mp3" },
+            { title: "Ma City", src: "assets/music/hyyh_2/5_macity.mp3" },
+            { title: "Baepsae", src: "assets/music/hyyh_2/6_baepsae.mp3" },
+            { title: "Skit: One Night in a Strange City", src: "assets/music/hyyh_2/7_skit.mp3" },
+            { title: "Autumn Leaves", src: "assets/music/hyyh_2/8_autumnleaves.mp3" },
+            { title: "Outro: House of Cards", src: "assets/music/hyyh_2/9_outro.mp3" }
         ]
     }
 ];
@@ -361,32 +361,35 @@ let albumIndex = 0;
 let trackIndex = 0;
 
 const albumSelect = document.getElementById("albumSelect");
-const trackTitle = document.getElementById("trackTitle");
-const trackList = document.getElementById("tracklist");
+const albumLabelText = document.getElementById("albumLabelText");
+const trackTitleText = document.querySelector("#trackTitle .marquee__inner");
 const playPause = document.getElementById("playPause");
 const prev = document.getElementById("prev");
 const next = document.getElementById("next");
 const audioPlayer = document.getElementById("audioPlayer");
 
+function restartMarquee(el) {
+    if (!el) return;
+    el.style.animation = "none";
+    el.offsetHeight;
+    el.style.animation = "";
+}
+
+function updateAlbumLabel() {
+    if (!albumLabelText) return;
+    albumLabelText.textContent = albums[albumIndex].title;
+    restartMarquee(albumLabelText);
+}
 function populateAlbums() {
+    albumSelect.innerHTML = "";
     albums.forEach((album, idx) => {
         const option = document.createElement("option");
         option.value = idx;
         option.textContent = album.title;
         albumSelect.appendChild(option);
     });
-}
-
-function renderTrackList(tracks) {
-    trackList.innerHTML = "";
-    tracks.forEach((track, idx) => {
-        const li = document.createElement("li");
-        li.textContent = `${idx + 1}. ${track.title}`;
-        if (idx === trackIndex) {
-            li.classList.add("active");
-        }
-        trackList.appendChild(li);
-    });
+    albumSelect.value = String(albumIndex);
+    updateAlbumLabel();
 }
 
 function loadTrack(autoPlay = false) {
@@ -394,8 +397,13 @@ function loadTrack(autoPlay = false) {
     const currentTrack = currentAlbum.tracks[trackIndex];
 
     audioPlayer.src = currentTrack.src;
-    trackTitle.textContent = currentTrack.title;
-    renderTrackList(currentAlbum.tracks);
+    if (trackTitleText) {
+        trackTitleText.textContent = currentTrack.title;
+        restartMarquee(trackTitleText);
+    }
+    if (typeof renderTrackList === "function") {
+        renderTrackList(currentAlbum.tracks);
+    }
 
     if (autoPlay) {
         audioPlayer.play().catch(() => { });
@@ -431,6 +439,7 @@ function prevTrack() {
 albumSelect.addEventListener("change", (e) => {
     albumIndex = Number(e.target.value);
     trackIndex = 0;
+    updateAlbumLabel();
     loadTrack(!audioPlayer.paused);
 });
 
