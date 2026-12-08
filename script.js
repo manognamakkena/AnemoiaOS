@@ -4,12 +4,14 @@ dragElement(document.getElementById("notes"));
 dragElement(document.getElementById("gallery"));
 dragElement(document.getElementById("camera"));
 dragElement(document.getElementById("music"));
+dragElement(document.getElementById("photobooth"));
 
 closeWindow(document.getElementById("map"));
 closeWindow(document.getElementById("notes"));
 closeWindow(document.getElementById("gallery"));
 closeWindow(document.getElementById("camera"));
 closeWindow(document.getElementById("music"));
+closeWindow(document.getElementById("photobooth"));
 
 //func to close windows
 function closeWindow(element) {

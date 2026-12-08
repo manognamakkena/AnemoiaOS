@@ -30,6 +30,10 @@
             <div class="musicButton">
                 <button class="appButton" id="musicOpen" data-target="music"><img src="assets/icons/music.png"></button>
             </div>
+            <div class="photoBooth">
+                <button class="appButton" id="boothOpen" data-target="photobooth"><img
+                        src="assets/icons/photo_booth.png"></button>
+            </div>
         </div>
     </div>
 
@@ -137,8 +141,15 @@
             </div>
             <audio id="audioPlayer"></audio>
         </div>
+    </div>
+    <div class="photobooth appWindow" id="photobooth">
+        <div class="header" id="header">
+            <button class="closeButton" id="close">x</button>
+        </div>
+        <iframe src="https://manognamakkena.github.io/mikroSnap/" height="100%" allow="camera"></iframe>
+    </div>
 
-        <script src="script.js" defer></script>
+    <script src="script.js" defer></script>
 </body>
 
 </html>

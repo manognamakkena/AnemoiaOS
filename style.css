@@ -452,3 +452,15 @@ select option {
 .playButton:active {
     transform: scale(0.95);
 }
+
+.photobooth {
+    position: absolute;
+    display: none;
+    width: 85vw;
+    height: 100vh;
+    top: 20vh;
+    left: 60vh;
+    z-index: 2;
+    box-shadow: 3px 4px 10px 0px #00000088;
+    flex-direction: column;
+}
