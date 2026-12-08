@@ -333,6 +333,7 @@ syncCamState();
 const albums = [
     {
         title: "The Most Beautiful Moment in Life Pt.1",
+        cover: "assets/music/cd_1.png",
         tracks: [
             { title: "Intro: The Most Beautiful Moment in Life", src: "assets/music/hyyh_1/1_intro.mp3" },
             { title: "I Need U", src: "assets/music/hyyh_1/2_ineedu.mp3" },
@@ -347,6 +348,7 @@ const albums = [
     },
     {
         title: "The Most Beautiful Moment in Life Pt.2",
+        cover: "assets/music/cd_2.png",
         tracks: [
             { title: "Intro: Never Mind", src: "assets/music/hyyh_2/1_intro.mp3" },
             { title: "Run", src: "assets/music/hyyh_2/2_run.mp3" },
@@ -371,6 +373,7 @@ const playPause = document.getElementById("playPause");
 const prev = document.getElementById("prev");
 const next = document.getElementById("next");
 const audioPlayer = document.getElementById("audioPlayer");
+const cdImage = document.querySelector(".cd img");
 
 function restartMarquee(el) {
     if (!el) return;
@@ -392,9 +395,15 @@ function restartMarquee(el) {
 }
 
 function updateAlbumLabel() {
+    const currentAlbum = albums[albumIndex];
     if (!albumLabelText) return;
     albumLabelText.textContent = albums[albumIndex].title;
     restartMarquee(albumLabelText);
+
+    if (cdImage && currentAlbum.cover) {
+        cdImage.src = currentAlbum.cover;
+        cdImage.alt = `${currentAlbum.title} disc cover`;
+    }
 }
 
 function populateAlbums() {
@@ -438,7 +447,11 @@ function togglePlayPause() {
 }
 
 function updatePlayButton() {
+    const isPaused = audioPlayer.paused;
     playPause.textContent = audioPlayer.paused ? "Play" : "Pause";
+    if (cdImage) {
+        cdImage.classList.toggle("paused", isPaused);
+    }
 }
 
 function nextTrack() {

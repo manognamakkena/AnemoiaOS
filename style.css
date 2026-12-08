@@ -393,6 +393,10 @@ select option {
     }
 }
 
+.cd img.paused {
+    animation-play-state: paused;
+}
+
 .controls {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
