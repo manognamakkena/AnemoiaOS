@@ -5,6 +5,7 @@ dragElement(document.getElementById("gallery"));
 dragElement(document.getElementById("camera"));
 dragElement(document.getElementById("music"));
 dragElement(document.getElementById("photobooth"));
+dragElement(document.getElementById("support"));
 
 closeWindow(document.getElementById("map"));
 closeWindow(document.getElementById("notes"));
@@ -12,6 +13,19 @@ closeWindow(document.getElementById("gallery"));
 closeWindow(document.getElementById("camera"));
 closeWindow(document.getElementById("music"));
 closeWindow(document.getElementById("photobooth"));
+closeWindow(document.getElementById("support"));
+
+//date and time
+function updateTime() {
+    const timeText = document.querySelector("#time");
+    const dateText = document.querySelector("#date");
+    if (!timeText) return;
+
+    timeText.textContent = new Date().toLocaleDateString();
+    dateText.textContent = new Date().toLocaleTimeString();
+}
+updateTime();
+setInterval(updateTime, 1000);
 
 //func to close windows
 function closeWindow(element) {

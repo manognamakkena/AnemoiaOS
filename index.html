@@ -15,24 +15,32 @@
             <div class="mapButton">
                 <button class="appButton" id="mapOpen" data-target="map"><img src="assets/icons/blueprint.png"></button>
             </div>
-            <div class="galleryButton">
+            <div>
                 <button class="appButton" id="galleryOpen" data-target="gallery"><img
                         src="assets/icons/gallery.png"></button>
             </div>
-            <div class="notesButton">
+            <div>
                 <button class="appButton" id="notesOpen" data-target="notes"><img
                         src="assets/icons/notepad.png"></button>
             </div>
-            <div class="cameraButton">
+            <div>
                 <button class="appButton" id="cameraOpen" data-target="camera"> <img src="assets/icons/camera.png">
                 </button>
             </div>
-            <div class="musicButton">
+            <div>
                 <button class="appButton" id="musicOpen" data-target="music"><img src="assets/icons/music.png"></button>
             </div>
-            <div class="photoBooth">
+            <div>
                 <button class="appButton" id="boothOpen" data-target="photobooth"><img
                         src="assets/icons/photo_booth.png"></button>
+            </div>
+            <div>
+                <button class="appButton" id="supportOpen" data-target="support"><img
+                        src="assets/icons/customer_support.png"></button>
+            </div>
+            <div class="w-10vh h-inherit translate-x-55">
+                <p id="time"></p>
+                <p id="date"></p>
             </div>
         </div>
     </div>
@@ -136,7 +144,8 @@
             </div>
             <div class="controls">
                 <button id="prev" class="controlButton" type="button">◀</button>
-                <button id="playPause" class="controlButton playButton" type="button">| |</button>
+                <button id="playPause" class="controlButton playButton type=" button">|
+                    |</button>
                 <button id="next" class="controlButton" type="button">▶</button>
             </div>
             <audio id="audioPlayer"></audio>
@@ -147,6 +156,12 @@
             <button class="closeButton" id="close">x</button>
         </div>
         <iframe src="https://manognamakkena.github.io/mikroSnap/" height="100%" allow="camera"></iframe>
+    </div>
+
+    <div class="support appWindow" id="support">
+        <div class="header" id="header">
+            <button class="closeButton" id="close">x</button>
+        </div>
     </div>
 
     <script src="script.js" defer></script>

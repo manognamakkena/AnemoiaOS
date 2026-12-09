@@ -37,7 +37,7 @@ body {
     background: linear-gradient(180deg,
             #b9d4ee 0%,
             #8cb8e2 48%,
-            #5997d1 50%,
+            #7eb4e6 50%,
             #7eb4e6 100%);
 
     box-shadow:
@@ -462,5 +462,17 @@ select option {
     left: 60vh;
     z-index: 2;
     box-shadow: 3px 4px 10px 0px #00000088;
+    flex-direction: column;
+}
+
+.support {
+    width: 40vw;
+    height: 50vh;
+    position: absolute;
+    top: 10vh;
+    left: 20vh;
+    z-index: 2;
+    box-shadow: 3px 4px 10px 0px #00000088;
+    display: none;
     flex-direction: column;
 }
