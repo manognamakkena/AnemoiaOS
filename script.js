@@ -475,7 +475,7 @@ function togglePlayPause() {
 
 function updatePlayButton() {
     const isPaused = audioPlayer.paused;
-    playPause.textContent = audioPlayer.paused ? "Play" : "Pause";
+    playPause.innerHTML = audioPlayer.paused ? `<img src='assets/icons/play.png'>` : `<img src='assets/icons/pause.png'>`;
     if (cdImage) {
         cdImage.classList.toggle("paused", isPaused);
     }

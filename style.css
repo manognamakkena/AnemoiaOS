@@ -428,9 +428,16 @@ select option {
 }
 
 .playButton {
+    display: flex;
     width: 8vh;
     height: 8vh;
     transform: translateX(-1vh);
+    justify-items: center;
+    align-items: center;
+}
+
+.playButton img {
+    scale: 47%;
 }
 
 .controlButton::before {
@@ -455,6 +462,10 @@ select option {
 
 .playButton:active {
     transform: scale(0.95);
+}
+
+.controlButton img {
+    scale: 50%;
 }
 
 .photobooth {
