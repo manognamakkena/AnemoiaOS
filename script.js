@@ -237,8 +237,17 @@ function isCamOpen() {
 }
 
 function bindShutterOnce() {
+    const sound = new Audio('assets/shutter.mp3');
     if (!shutter || isShutterBound) return;
-    shutter.addEventListener('click', capturePhoto);
+    shutter.addEventListener('click', () => {
+
+        video.classList.add('bright-video');
+        setInterval(() => {
+            video.classList.remove('bright-video');
+        }, 500);
+        sound.play('assets/shutter.mp3');
+        capturePhoto();
+    });
     isShutterBound = true;
 }
 

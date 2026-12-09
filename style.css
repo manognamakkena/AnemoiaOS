@@ -281,8 +281,8 @@ button {
 .camera {
     position: absolute;
     display: none;
-    width: 55vw;
-    height: 76.7vh;
+    width: 50vw;
+    height: 80.5vh;
     top: 20vh;
     left: 75vh;
     z-index: 2;
@@ -291,16 +291,20 @@ button {
 }
 
 .shutter {
-    width: 3vh;
-    height: 3vh;
-    border-radius: 2px;
-    margin-top: 30vh;
-    margin-left: 1.5vw;
-    background-color: #000000;
+    position: absolute;
+    width: 7vh;
+    height: 7vh;
+    margin-top: 34vh;
+    margin-left: 45vw;
+    z-index: 20;
 }
 
 .shutter:active {
     background-color: #ffffff;
+}
+
+.bright-video {
+    filter: brightness(1.8);
 }
 
 /*music window*/
