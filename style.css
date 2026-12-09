@@ -476,3 +476,30 @@ select option {
     display: none;
     flex-direction: column;
 }
+
+.videoGallery {
+    position: absolute;
+    display: none;
+    width: 80vh;
+    height: 60vh;
+    top: 20vh;
+    left: 60vh;
+    z-index: 2;
+    box-shadow: 3px 4px 10px 0px #00000088;
+    flex-direction: column;
+}
+
+.videoContent {
+    display: flex;
+    flex-wrap: wrap;
+    color: #000000;
+    overflow-wrap: normal;
+    width: inherit;
+    height: inherit;
+    margin-left: 5vh;
+    margin-top: 4vh;
+    gap: 6vh;
+    flex: 1;
+    row-gap: 1vh;
+    overflow: auto;
+}

@@ -6,6 +6,7 @@ dragElement(document.getElementById("camera"));
 dragElement(document.getElementById("music"));
 dragElement(document.getElementById("photobooth"));
 dragElement(document.getElementById("support"));
+dragElement(document.getElementById("videoGallery"));
 
 closeWindow(document.getElementById("map"));
 closeWindow(document.getElementById("notes"));
@@ -14,6 +15,7 @@ closeWindow(document.getElementById("camera"));
 closeWindow(document.getElementById("music"));
 closeWindow(document.getElementById("photobooth"));
 closeWindow(document.getElementById("support"));
+closeWindow(document.getElementById("videoGallery"));
 
 //date and time
 function updateTime() {
@@ -498,3 +500,57 @@ audioPlayer.addEventListener("ended", nextTrack);
 
 populateAlbums();
 loadTrack(false);
+
+//func for rendering video gallery
+const videoData = {
+    DCIM: [
+        { name: 1, src: "assets/sampleVid.mp4" }
+    ]
+}
+
+const videoContent = document.getElementById('videoContent');
+
+function renderVidGallery() {
+    videoContent.innerHTML = '';
+
+    Object.keys(videoData).forEach((folderName) => {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'folderLabled';
+        wrapper.innerHTML = `
+        <button>
+            <img src = "assets/icons/folder.png" alt="${folderName}">
+            <span>${folderName}</span>
+        </button>`;
+
+        wrapper.querySelector('button').addEventListener('click', () => {
+            currentFolder = folderName;
+            renderVidGallery();
+        });
+
+        videoContent.appendChild(wrapper);
+    });
+
+    const files = videoData[currentFolder] ?? [];
+
+    files.forEach((file) => {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'folderLabled';
+        wrapper.innerHTML = `
+        <button>
+            <video src = "${file.src}" preload="metadata"></video>
+            <span>${file.name}</span>
+        </button> `;
+
+        wrapper.querySelector('button').addEventListener('click', () => {
+            openVideoPreview(file);
+        });
+
+        videoContent.appendChild(wrapper);
+    });
+}
+
+function openVideoPreview(file) {
+    window.open(file.src, '_blank');
+}
+
+renderVidGallery();
