@@ -497,9 +497,30 @@ select option {
     width: inherit;
     height: inherit;
     margin-left: 5vh;
-    margin-top: 4vh;
+    margin-top: 9vh;
     gap: 6vh;
     flex: 1;
     row-gap: 1vh;
     overflow: auto;
+}
+
+.videoContent img {
+    width: 9vh;
+}
+
+.videoContent::-webkit-scrollbar {
+    display: none;
+}
+
+.video-btn {
+    width: 9vh;
+    padding: 0;
+}
+
+.video-btn video {
+    display: block;
+    width: 10vh;
+    height: 10vh;
+    object-fit: cover;
+    pointer-events: none;
 }

@@ -509,35 +509,50 @@ const videoData = {
 }
 
 const videoContent = document.getElementById('videoContent');
+let currentVidFolder = null;
 
 function renderVidGallery() {
     videoContent.innerHTML = '';
 
-    Object.keys(videoData).forEach((folderName) => {
-        const wrapper = document.createElement('div');
-        wrapper.className = 'folderLabled';
-        wrapper.innerHTML = `
+    if (!currentVidFolder) {
+        Object.keys(videoData).forEach((folderName) => {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'folderLabled';
+            wrapper.innerHTML = `
         <button>
             <img src = "assets/icons/folder.png" alt="${folderName}">
             <span>${folderName}</span>
         </button>`;
 
-        wrapper.querySelector('button').addEventListener('click', () => {
-            currentFolder = folderName;
-            renderVidGallery();
+            wrapper.querySelector('button').addEventListener('click', () => {
+                currentVidFolder = folderName;
+                renderVidGallery();
+            });
+
+            videoContent.appendChild(wrapper);
         });
+        return;
+    }
 
-        videoContent.appendChild(wrapper);
+    const backBtn2 = document.createElement('button');
+    backBtn2.type = 'button';
+    backBtn2.className = 'backButton';
+    backBtn2.id = 'backButtonVid';
+    backBtn2.innerHTML = `<img src="assets/icons/arrow.png">`;
+    backBtn2.addEventListener('click', () => {
+        currentVidFolder = null;
+        renderVidGallery();
     });
+    videoContent.appendChild(backBtn2);
 
-    const files = videoData[currentFolder] ?? [];
+    const files = videoData[currentVidFolder] ?? [];
 
     files.forEach((file) => {
         const wrapper = document.createElement('div');
         wrapper.className = 'folderLabled';
         wrapper.innerHTML = `
-        <button>
-            <video src = "${file.src}" preload="metadata"></video>
+        <button class = "video-btn">
+            <video src = "${file.src}#t=1" preload="metadata"></video>
             <span>${file.name}</span>
         </button> `;
 
