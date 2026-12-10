@@ -115,8 +115,9 @@ function dragElement(element) {
 }
 
 //func for sidebar in notes app
-const links = document.querySelectorAll(".sidebar a");
-const tabs = document.querySelectorAll(".tab");
+const notesWindow = document.getElementById("notes");
+const links = notesWindow.querySelectorAll(".sidebar a");
+const tabs = notesWindow.querySelectorAll(".tab");
 
 links.forEach((link) => {
     link.addEventListener("click", (e) => {
@@ -127,6 +128,26 @@ links.forEach((link) => {
 
         link.classList.add("active");
         document.getElementById(link.dataset.tab).classList.add("active");
+    });
+});
+
+//func for sidebar in "support" app
+const supportWindow = document.getElementById("support");
+const links2 = supportWindow.querySelectorAll("a[data-tab]");
+const tabs2 = supportWindow.querySelectorAll(".tab");
+
+links2.forEach((link) => {
+    link.addEventListener('click', (e) => {
+        e.preventDefault();
+
+        const targetTab = supportWindow.querySelector(`#${CSS.escape(link.dataset.tab)}`);
+        if (!targetTab) return;
+
+        links2.forEach((l) => l.classList.remove("active"));
+        tabs2.forEach((t) => t.classList.remove("active"));
+
+        link.classList.add("active");
+        targetTab.classList.add("active");
     });
 });
 

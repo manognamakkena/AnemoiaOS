@@ -491,6 +491,7 @@ select option {
     scale: 50%;
 }
 
+/*mikrosnap embed*/
 .photobooth {
     position: absolute;
     display: none;
@@ -503,6 +504,7 @@ select option {
     flex-direction: column;
 }
 
+/*manual*/
 .support {
     width: 40vw;
     height: 50vh;
@@ -515,6 +517,9 @@ select option {
     flex-direction: column;
 }
 
+
+
+/*video app*/
 .videoGallery {
     position: absolute;
     display: none;
