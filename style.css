@@ -288,14 +288,25 @@ button {
     z-index: 20;
     top: 20vh;
     left: 50vh;
-    width: fit-content;
+    display: flex;
+    flex-direction: column;
+    width: max-content;
+    max-width: 90vw;
     box-shadow: 3px 4px 10px 0px #00000088;
+}
+
+.filePreview .header {
+    box-sizing: border-box;
+    width: 100%;
+    flex: 0 0 4.5vh;
 }
 
 .filePreview video {
     display: block;
-    width: 100%;
-    height: calc(100% - 4vh);
+    width: auto;
+    height: auto;
+    max-width: 90vw;
+    max-height: calc(90vh - 4.5vh);
     object-fit: contain;
     background: #000;
 }

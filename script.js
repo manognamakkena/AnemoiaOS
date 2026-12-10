@@ -163,7 +163,7 @@ const galleryData = {
         { name: "p6", src: "assets/nj/nj6.jpg" }
     ],
     jin: [
-        { name: 'selfie.jpg', src: 'assets/jin/selfie.jpg' }
+        { name: 'p1.jpg', src: 'assets/jin/selfie.jpg' }
     ],
     yg: [],
     jh: [],
@@ -250,7 +250,7 @@ function openImagePreview(file) {
     previewImg.src = file.src;
     previewImg.alt = file.name || 'File preview';
     filePreview.hidden = false;
-    filePreview.style.display = "block";
+    filePreview.style.display = "flex";
 }
 
 renderGallery();
@@ -546,7 +546,11 @@ loadTrack(false);
 //func for rendering video gallery
 const videoData = {
     DCIM: [
-        { name: 1, src: "assets/sampleVid.mp4" }
+        { name: 1, src: "assets/vids/1.mp4" },
+        { name: 2, src: "assets/vids/2.mp4" },
+        { name: 3, src: "assets/vids/3.mp4" },
+        { name: 4, src: "assets/vids/4.mp4" },
+        { name: 5, src: "assets/vids/5.mp4" }
     ]
 }
 
@@ -612,7 +616,7 @@ function openVideoPreview(file) {
     previewVideo.src = file.src;
     previewVideo.load();
     videoPreview.hidden = false;
-    videoPreview.style.display = "block";
+    videoPreview.style.display = "flex";
 }
 
 renderVidGallery();
