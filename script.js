@@ -155,21 +155,83 @@ links2.forEach((link) => {
 const galleryData = {
     camera: [],
     nj: [
-        { name: "p1", src: "assets/nj/nj1.jpg" },
-        { name: "p2", src: "assets/nj/nj2.jpg" },
-        { name: "p3", src: "assets/nj/nj3.jpg" },
-        { name: "p4", src: "assets/nj/nj4.jpg" },
-        { name: "p5", src: "assets/nj/nj5.jpg" },
-        { name: "p6", src: "assets/nj/nj6.jpg" }
+        { name: "p1", src: "assets/conceptPics/nj/nj1.jpg" },
+        { name: "p2", src: "assets/conceptPics/nj/nj2.jpg" },
+        { name: "p3", src: "assets/conceptPics/nj/nj3.jpg" },
+        { name: "p4", src: "assets/conceptPics/nj/nj4.jpg" },
+        { name: "p5", src: "assets/conceptPics/nj/nj5.jpg" },
+        { name: "p6", src: "assets/conceptPics/nj/nj6.jpg" },
+        { name: "p7", src: "assets/conceptPics/nj/nj7.jpg" }
     ],
     jin: [
-        { name: 'p1.jpg', src: 'assets/jin/selfie.jpg' }
+        { name: "p1", src: "assets/conceptPics/jin/jin1.jpg" },
+        { name: "p2", src: "assets/conceptPics/jin/jin2.jpg" },
+        { name: "p3", src: "assets/conceptPics/jin/jin3.jpg" },
+        { name: "p4", src: "assets/conceptPics/jin/jin4.jpg" },
+        { name: "p5", src: "assets/conceptPics/jin/jin5.jpg" },
+        { name: "p6", src: "assets/conceptPics/jin/jin6.jpg" },
+        { name: "p7", src: "assets/conceptPics/jin/jin7.jpg" }
     ],
-    yg: [],
-    jh: [],
-    th: [],
-    jm: [],
-    jk: []
+    yg: [
+        { name: "p1", src: "assets/conceptPics/yg/yg1.jpg" },
+        { name: "p2", src: "assets/conceptPics/yg/yg2.jpg" },
+        { name: "p3", src: "assets/conceptPics/yg/yg3.jpg" },
+        { name: "p4", src: "assets/conceptPics/yg/yg4.jpg" },
+        { name: "p5", src: "assets/conceptPics/yg/yg5.jpg" },
+        { name: "p6", src: "assets/conceptPics/yg/yg6.jpg" },
+        { name: "p7", src: "assets/conceptPics/yg/yg7.jpg" }
+    ],
+    jh: [
+        { name: "p1", src: "assets/conceptPics/jh/jh1.jpg" },
+        { name: "p2", src: "assets/conceptPics/jh/jh2.jpg" },
+        { name: "p3", src: "assets/conceptPics/jh/jh3.jpg" },
+        { name: "p4", src: "assets/conceptPics/jh/jh4.jpg" },
+        { name: "p5", src: "assets/conceptPics/jh/jh5.jpg" },
+        { name: "p6", src: "assets/conceptPics/jh/jh6.jpg" },
+        { name: "p7", src: "assets/conceptPics/jh/jh7.jpg" }
+    ],
+    th: [
+        { name: "p1", src: "assets/conceptPics/th/th1.jpg" },
+        { name: "p2", src: "assets/conceptPics/th/th2.jpg" },
+        { name: "p3", src: "assets/conceptPics/th/th3.jpg" },
+        { name: "p4", src: "assets/conceptPics/th/th4.jpg" },
+        { name: "p5", src: "assets/conceptPics/th/th5.jpg" },
+        { name: "p6", src: "assets/conceptPics/th/th6.jpg" },
+        { name: "p7", src: "assets/conceptPics/th/th7.jpg" }
+    ],
+    jm: [
+        { name: "p1", src: "assets/conceptPics/jm/jm1.jpg" },
+        { name: "p2", src: "assets/conceptPics/jm/jm2.jpg" },
+        { name: "p3", src: "assets/conceptPics/jm/jm3.jpg" },
+        { name: "p4", src: "assets/conceptPics/jm/jm4.jpg" },
+        { name: "p5", src: "assets/conceptPics/jm/jm5.jpg" },
+        { name: "p6", src: "assets/conceptPics/jm/jm6.jpg" },
+        { name: "p7", src: "assets/conceptPics/jm/jm7.jpg" }
+    ],
+    jk: [
+        { name: "p1", src: "assets/conceptPics/jk/jk1.jpg" },
+        { name: "p2", src: "assets/conceptPics/jk/jk2.jpg" },
+        { name: "p3", src: "assets/conceptPics/jk/jk3.jpg" },
+        { name: "p4", src: "assets/conceptPics/jk/jk4.jpg" },
+        { name: "p5", src: "assets/conceptPics/jk/jk5.jpg" },
+        { name: "p6", src: "assets/conceptPics/jk/jk6.jpg" },
+        { name: "p7", src: "assets/conceptPics/jk/jk7.jpg" }
+    ],
+    us: [
+        { name: "p1", src: "assets/conceptPics/us/us1.jpg" },
+        { name: "p2", src: "assets/conceptPics/us/us2.jpg" },
+        { name: "p3", src: "assets/conceptPics/us/us3.jpg" },
+        { name: "p4", src: "assets/conceptPics/us/us4.jpg" },
+        { name: "p5", src: "assets/conceptPics/us/us5.jpg" },
+        { name: "p6", src: "assets/conceptPics/us/us6.jpg" },
+        { name: "p7", src: "assets/conceptPics/us/us7.jpg" },
+        { name: "p8", src: "assets/conceptPics/us/us8.jpg" },
+        { name: "p9", src: "assets/conceptPics/us/us9.jpg" },
+        { name: "p10", src: "assets/conceptPics/us/us10.jpg" },
+        { name: "p11", src: "assets/conceptPics/us/us11.jpg" },
+        { name: "p12", src: "assets/conceptPics/us/us12.jpg" },
+        { name: "p13", src: "assets/conceptPics/us/us13.jpg" },
+    ]
 };
 
 const galleryContent = document.getElementById('galleryContent');
