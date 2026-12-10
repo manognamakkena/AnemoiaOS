@@ -7,6 +7,8 @@ dragElement(document.getElementById("music"));
 dragElement(document.getElementById("photobooth"));
 dragElement(document.getElementById("support"));
 dragElement(document.getElementById("videoGallery"));
+dragElement(document.getElementById("filePreview"));
+dragElement(document.getElementById("videoPreview"));
 
 closeWindow(document.getElementById("map"));
 closeWindow(document.getElementById("notes"));
@@ -16,6 +18,9 @@ closeWindow(document.getElementById("music"));
 closeWindow(document.getElementById("photobooth"));
 closeWindow(document.getElementById("support"));
 closeWindow(document.getElementById("videoGallery"));
+closeWindow(document.getElementById("filePreview"));
+closeWindow(document.getElementById("videoPreview"));
+closeWindow(document.getElementById("filePreview"));
 
 //date and time
 function updateTime() {
@@ -34,6 +39,7 @@ function closeWindow(element) {
     const close = element.querySelector(".closeButton");
     close.addEventListener("click", function () {
         element.style.display = "none";
+        element.querySelector("video")?.pause();
         syncCamState();
     })
 }
@@ -216,8 +222,14 @@ if (galleryBack) {
     });
 }
 
+//open files
+const filePreview = document.getElementById('filePreview');
+const previewImg = document.getElementById('previewImg');
 function openImagePreview(file) {
-    window.open(file.src, '_blank');
+    previewImg.src = file.src;
+    previewImg.alt = file.name || 'File preview';
+    filePreview.hidden = false;
+    filePreview.style.display = "block";
 }
 
 renderGallery();
@@ -574,7 +586,12 @@ function renderVidGallery() {
 }
 
 function openVideoPreview(file) {
-    window.open(file.src, '_blank');
+    const videoPreview = document.getElementById('videoPreview');
+    const previewVideo = document.getElementById('previewVideo');
+    previewVideo.src = file.src;
+    previewVideo.load();
+    videoPreview.hidden = false;
+    videoPreview.style.display = "block";
 }
 
 renderVidGallery();

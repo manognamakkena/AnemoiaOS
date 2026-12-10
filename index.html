@@ -106,6 +106,14 @@
             <div class="pathBar" id="galleryPath"> </div>
         </div>
         <div class="galleryContent" id="galleryContent"> </div>
+        <div id="filePreview" class="filePreview appWindow" hidden>
+            <div class="header" id="header">
+                <button class="closeButton" id="close">x</button>
+            </div>
+            <div class="previewDialog appWindow" id="previewDialog">
+                <img id="previewImg" src="" alt="">
+            </div>
+        </div>
     </div>
 
     <div class="camera appWindow" id="camera">
@@ -174,6 +182,12 @@
         </div>
         <div class="videoContent" id="videoContent">
             <div class="backButton" id="backButtonVid"><img src="assets/icons/arrow.png" /></div>
+        </div>
+        <div id="videoPreview" class="filePreview appWindow" hidden>
+            <div class="header" id="header">
+                <button class="closeButton" id="close">x</button>
+            </div>
+            <video id="previewVideo" controls autoplay></video>
         </div>
     </div>
 
