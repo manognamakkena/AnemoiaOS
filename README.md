@@ -15,9 +15,9 @@ The project started with me having this immense nostalgia for the entire HYYH er
 All of the apps are pretty simple and self explanatory. The theme is centered around Windows Vista to heighten the sense of Anemoia.
 
 # Credits
-All icons are from [IconShock](https://www.iconshock.com)
-/DCIM/1 is owned by [97.prod on Instagram](https://www.instagram.com/97.pr0d/). One of my fav content creators ever. Shoutout!
-All concept photos are owned by BH Entertaiment and have been sourced from [here](//m.entertain.naver.com/home/article/420/0000002949) and [here](https://x.com/hobiatia/status/1445619557540904965)
+All icons are from [IconShock](https://www.iconshock.com)  
+/DCIM/1 is owned by [97.prod on Instagram](https://www.instagram.com/97.pr0d/). One of my fav content creators ever. Shoutout!  
+All concept photos are owned by BH Entertaiment and have been sourced from [here](//m.entertain.naver.com/home/article/420/0000002949) and [here](https://x.com/hobiatia/status/1445619557540904965)  
 (jaebal don't ban me pd-nim)
 
-Demo Link: 
+Demo Link: https://manognamakkena.github.io/AnemoiaOS/  
