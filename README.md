@@ -1,5 +1,5 @@
 # Anemoia
-_/noun/_
+_/noun/_ 
 a feeling of nostalgia for a time, place, or era you have never personally experienced.
 
 This project has been a literal dream of mine ever since I came across webOS(s). I'm so glad I got to do this and complete. 
